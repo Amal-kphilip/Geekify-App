@@ -130,8 +130,7 @@ fun ExpandedPlayerScreen(
     onQueueClick: () -> Unit,
     onNavigateToArtist: (String) -> Unit = {},
     onNavigateToAlbum: (String) -> Unit = {},
-    onNavigateToEqualizer: () -> Unit = {},
-    onNavigateToListenTogether: () -> Unit = {}
+    onNavigateToEqualizer: () -> Unit = {}
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val audioSettings by viewModel.audioSettings.collectAsStateWithLifecycle()
@@ -1602,11 +1601,6 @@ fun ExpandedPlayerScreen(
                     showMoreOptions = false
                     onDismiss()
                     onNavigateToEqualizer()
-                },
-                onNavigateToListenTogether = {
-                    showMoreOptions = false
-                    onDismiss()
-                    onNavigateToListenTogether()
                 }
             )
         }

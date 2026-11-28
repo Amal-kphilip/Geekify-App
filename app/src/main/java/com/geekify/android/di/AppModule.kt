@@ -82,8 +82,6 @@ import com.geekify.android.domain.recommend.engine.NeuralRecommendationEngine
 import com.geekify.android.domain.recommend.engine.RecommendationContextEngine
 import com.geekify.android.domain.recommend.engine.RecommendationExperimentManager
 import com.geekify.android.domain.recommend.engine.YouTubeMusicCandidateProvider
-import com.geekify.android.listentogether.ListenTogetherManager
-import com.geekify.android.listentogether.ListenTogetherViewModel
 import com.geekify.android.notifications.GeekifyNotifier
 import com.geekify.android.notifications.NotificationCoordinator
 import com.geekify.android.notifications.NotificationSettingsViewModel
@@ -199,7 +197,6 @@ val playbackModule = module {
     single { PlaybackDiagnosticsTracker(androidContext()) }
     single { QueueManager(get()) }
     single { PlayerController(androidContext(), get()) }
-    single { ListenTogetherManager(get(), get(), get(), get(IoDispatcherQualifier)) }
 }
 
 val repositoryModule = module {
@@ -263,7 +260,6 @@ val viewModelModule = module {
     viewModel { AudioSettingsViewModel(get()) }
     viewModel { AccountViewModel(get(), get()) }
     viewModel { HealthViewModel(get(), get()) }
-    viewModel { ListenTogetherViewModel(get(), get()) }
     viewModel { NotificationSettingsViewModel(get(), androidContext()) }
     viewModel { UpdateViewModel(get()) }
     viewModel { ListeningStatsViewModel(get(), get()) }

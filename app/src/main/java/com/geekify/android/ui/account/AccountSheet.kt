@@ -59,7 +59,6 @@ fun AccountSheet(
     @Suppress("UNUSED_PARAMETER") onHealthClick: () -> Unit = {},
     onEditProfileClick: () -> Unit,
     onAddAccountClick: () -> Unit,
-    onListenTogetherClick: () -> Unit,
     onListeningStatsClick: () -> Unit,
     onDownloadsClick: () -> Unit = {},
     onRecognitionClick: () -> Unit = {}
@@ -101,7 +100,6 @@ fun AccountSheet(
                         if (state.user != null) onEditProfileClick() else onAddAccountClick()
                         onDismiss()
                     },
-                    onListenTogetherClick = { onListenTogetherClick(); onDismiss() },
                     onListeningStatsClick = { onListeningStatsClick(); onDismiss() },
                     onDownloadsClick = { onDownloadsClick(); onDismiss() },
                     onRecognitionClick = { onRecognitionClick(); onDismiss() },
@@ -155,7 +153,6 @@ private fun ProfileHub(
     onRetrySync: () -> Unit,
     onAccountClick: () -> Unit,
     onProfileClick: () -> Unit,
-    onListenTogetherClick: () -> Unit,
     onListeningStatsClick: () -> Unit,
     onDownloadsClick: () -> Unit,
     onRecognitionClick: () -> Unit,
@@ -265,7 +262,6 @@ private fun ProfileHub(
             if (user != null) {
                 DrawerRow(GeekifyIcons.SwitchAccount, stringResource(R.string.add_or_switch_account), onAccountClick)
             }
-            DrawerRow(GeekifyIcons.Groups, "Listen together", onListenTogetherClick)
             DrawerRow(GeekifyIcons.Download, "Offline downloads", onDownloadsClick)
             DrawerRow(GeekifyIcons.GraphicEq, "Identify song", onRecognitionClick)
             DrawerRow(GeekifyIcons.History, "Recents", onRecentsClick)

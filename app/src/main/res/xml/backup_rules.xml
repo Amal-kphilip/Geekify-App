@@ -6,7 +6,6 @@
     <exclude domain="sharedpref" path="com.google.android.gms.signin.xml" />
     <exclude domain="sharedpref" path="com.google.firebase.auth.api.Store." />
     <exclude domain="sharedpref" path="FirebaseHeartBeat" />
-    <exclude domain="sharedpref" path="listen_together.xml" />
     <exclude domain="file" path="PersistedInstallation." />
     <exclude domain="file" path="generatefid.lock" />
 </full-backup-content>

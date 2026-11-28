@@ -318,45 +318,6 @@ class QueueManager(
 
     @Volatile private var pendingStartMs = 0L
 
-    /** Starts [track] from [startMs] (used to join a listening room mid-song). */
-    fun playAt(track: Track, startMs: Long) {
-        pendingStartMs = startMs.coerceAtLeast(0L)
-        play(track, listOf(track))
-    }
-
-    /**
-     * Synchronizes a remote track in Listen Together without wiping the user's existing local queue:
-     * if [track] is already in the queue, jumps to it; otherwise inserts it right after the current item
-     * (or as the first item if the queue was empty) and selects it.
-     */
-    fun syncRemoteTrackAt(track: Track, startMs: Long, playing: Boolean) = runWhenLoaded {
-        pendingStartMs = startMs.coerceAtLeast(0L)
-        val old = _state.value
-        val existingIdx = old.queue.indexOfFirst { it.videoId == track.videoId }
-        val (newQueue, targetIdx) = if (existingIdx >= 0) {
-            old.queue to existingIdx
-        } else if (old.queue.isEmpty()) {
-            listOf(track) to 0
-        } else {
-            val insertAt = (old.index + 1).coerceIn(0, old.queue.size)
-            val mutable = old.queue.toMutableList().apply { add(insertAt, track) }
-            mutable to insertAt
-        }
-        resetPosition(startMs.coerceAtLeast(0L))
-        update(
-            old.copy(
-                queue = newQueue,
-                index = targetIdx,
-                isPlaying = playing,
-                isBuffering = playing,
-                error = null,
-                skipDirection = 1
-            ),
-            queueChanged = true,
-            progressChanged = true
-        )
-    }
-
     /** Read once by the player when it loads a track: where that track should start (0 = the beginning). */
     fun takePendingStart(): Long {
         val v = pendingStartMs

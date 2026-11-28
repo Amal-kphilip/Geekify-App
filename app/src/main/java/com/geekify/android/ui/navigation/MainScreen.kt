@@ -48,7 +48,6 @@ import com.geekify.android.data.model.CollectionKind
 import com.geekify.android.data.model.Track
 import com.geekify.android.ui.account.AccountSheet
 import com.geekify.android.audio.AudioSettingsScreen
-import com.geekify.android.listentogether.ListenTogetherScreen
 import com.geekify.android.ui.account.AccountViewModel
 import com.geekify.android.ui.account.AddAccountScreen
 import com.geekify.android.ui.account.EditProfileScreen
@@ -190,7 +189,6 @@ fun MainScreen(
             Screen.Search.route -> navController.navigate(Screen.Search.route) { launchSingleTop = true }
             Screen.Home.route -> navController.navigate(Screen.Home.route) { launchSingleTop = true }
             Screen.ListeningStats.route -> navController.navigate(Screen.ListeningStats.route) { launchSingleTop = true }
-            Screen.ListenTogether.route -> navController.navigate(Screen.ListenTogether.route) { launchSingleTop = true }
             Screen.AudioSettings.route -> navController.navigate(Screen.AudioSettings.route) { launchSingleTop = true }
             Screen.Settings.route -> navController.navigate(Screen.Settings.route) { launchSingleTop = true }
             Screen.Recognition.route -> navController.navigate(Screen.Recognition.route) { launchSingleTop = true }
@@ -602,7 +600,6 @@ fun MainScreen(
                             onAudioClick = { navController.navigate(Screen.AudioSettings.route) },
                             onAppIconClick = { navController.navigate(Screen.AppIconSettings.route) },
                             onProfileClick = { showAccountSheet = true },
-                            onListenTogetherClick = { navController.navigate(Screen.ListenTogether.route) },
                             onListeningStatsClick = { navController.navigate(Screen.ListeningStats.route) },
                             onRecentsClick = { navController.navigate(Screen.Recents.route) },
                             onHealthClick = { navController.navigate(Screen.Health.route) },
@@ -634,10 +631,6 @@ fun MainScreen(
                             onOpenEqualizer = { navController.navigate(Screen.AudioSettings.route) },
                             initialCategory = initialCat
                         )
-                    }
-
-                    composable(Screen.ListenTogether.route) {
-                        ListenTogetherScreen(onBack = { navController.popBackStack() })
                     }
 
                     composable(Screen.AudioSettings.route) {
@@ -717,9 +710,6 @@ fun MainScreen(
                 },
                 onNavigateToEqualizer = {
                     navController.navigate(Screen.AudioSettings.route) { launchSingleTop = true }
-                },
-                onNavigateToListenTogether = {
-                    navController.navigate(Screen.ListenTogether.route) { launchSingleTop = true }
                 }
             )
         }
@@ -798,7 +788,6 @@ fun MainScreen(
                 onSettingsClick = { navController.navigate(Screen.Settings.route) },
                 onEditProfileClick = { navController.navigate(Screen.EditProfile.route) },
                 onAddAccountClick = { navController.navigate(Screen.AddAccount.route) },
-                onListenTogetherClick = { navController.navigate(Screen.ListenTogether.route) },
                 onListeningStatsClick = { navController.navigate(Screen.ListeningStats.route) },
                 onDownloadsClick = { navController.navigate(Screen.Downloads.route) },
                 onRecognitionClick = { navController.navigate(Screen.Recognition.route) },

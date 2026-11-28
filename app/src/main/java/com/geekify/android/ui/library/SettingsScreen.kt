@@ -157,7 +157,6 @@ fun SettingsScreen(
     onAudioClick: () -> Unit = {},
     onAppIconClick: () -> Unit = {},
     onProfileClick: () -> Unit = {},
-    @Suppress("UNUSED_PARAMETER") onListenTogetherClick: () -> Unit = {},
     onListeningStatsClick: () -> Unit = {},
     @Suppress("UNUSED_PARAMETER") onRecentsClick: () -> Unit = {},
     onHealthClick: () -> Unit = {},

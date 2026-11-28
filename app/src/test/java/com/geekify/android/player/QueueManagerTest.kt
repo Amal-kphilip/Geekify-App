@@ -125,22 +125,6 @@ class QueueManagerTest {
     }
 
     @Test
-    fun `syncRemoteTrackAt preserves existing local queue`() = runBlocking {
-        val store = FakePreferencesDataStore()
-        val manager = QueueManager(store, Dispatchers.Unconfined, debounceMs = 0L)
-        manager.awaitLoaded()
-
-        manager.play(track("local1"), listOf(track("local1"), track("local2"), track("local3")))
-        manager.syncRemoteTrackAt(track("remoteSong"), startMs = 15_000L, playing = true)
-
-        val state = manager.state.value
-        assertEquals(listOf("local1", "remoteSong", "local2", "local3"), state.queue.map { it.videoId })
-        assertEquals(1, state.index)
-        assertEquals("remoteSong", state.current?.videoId)
-        assertEquals(15_000L, manager.takePendingStart())
-    }
-
-    @Test
     fun `high frequency setProgress updates position flow without re-emitting queue state`() = runBlocking {
         val store = FakePreferencesDataStore()
         val manager = QueueManager(store, Dispatchers.Unconfined, debounceMs = 0L)

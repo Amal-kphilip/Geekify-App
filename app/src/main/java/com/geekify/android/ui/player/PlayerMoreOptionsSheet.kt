@@ -93,7 +93,6 @@ fun PlayerMoreOptionsSheet(
     onNavigateToArtist: (String) -> Unit,
     onNavigateToAlbum: (String) -> Unit,
     onNavigateToEqualizer: () -> Unit,
-    onNavigateToListenTogether: () -> Unit,
     libraryViewModel: LibraryViewModel = koinViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -499,16 +498,6 @@ fun PlayerMoreOptionsSheet(
                                 header = "AUDIO & SOCIAL",
                                 accentColor = accentColor,
                                 actions = listOf(
-                                    MenuActionItem(
-                                        icon = GeekifyIcons.Groups,
-                                        title = "Listen Together",
-                                        description = "Sync live playback with friends",
-                                        showChevron = true,
-                                        onClick = {
-                                            onDismiss()
-                                            onNavigateToListenTogether()
-                                        }
-                                    ),
                                     MenuActionItem(
                                         icon = GeekifyIcons.GraphicEq,
                                         title = "Equalizer",
