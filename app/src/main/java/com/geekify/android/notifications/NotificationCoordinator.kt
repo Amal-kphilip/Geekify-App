@@ -29,12 +29,6 @@ class NotificationCoordinator constructor(
 
     private val featureTips = listOf(
         FeatureTip(
-            id = "tip_listen_together",
-            title = "Listen Together with friends",
-            body = "Create or join a live synchronized music room and control the queue together.",
-            route = "listen_together"
-        ),
-        FeatureTip(
             id = "tip_listening_stats",
             title = "Check your Listening Statistics",
             body = "See your top tracks, favorite artists, and listening streaks in Geekify.",

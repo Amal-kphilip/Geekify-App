@@ -14,7 +14,7 @@
         <domain includeSubdomains="false">10.0.2.2</domain>
     </domain-config>
 
-    <!-- Debug builds retain cleartext support for LAN development servers (e.g. local Listen Together relay). -->
+    <!-- Debug builds retain cleartext support for LAN development servers. -->
     <debug-overrides>
         <trust-anchors>
             <certificates src="system" />

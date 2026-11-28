@@ -225,7 +225,7 @@ internal fun ProfileEditor(
         Spacer(Modifier.height(24.dp))
         IosSettingsSection(
             title = "Profile details",
-            footer = "Your display name appears on your profile, library backups, and Listen Together sessions."
+            footer = "Your display name appears on your profile and library backups."
         ) {
             Column(
                 modifier = Modifier
