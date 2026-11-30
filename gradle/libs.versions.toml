@@ -32,7 +32,7 @@ room = "2.8.5"
 
 # Networking & Extraction
 innertubex = "v0.11.9"
-ktor = "3.6.1"
+ktor = "3.6.2"
 okhttp = "5.5.1"
 coil = "3.6.3"
 
