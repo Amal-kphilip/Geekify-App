@@ -11,17 +11,16 @@ package com.geekify.android.ui.glass.backdrop.internal
 
 import android.graphics.BlurMaskFilter
 import androidx.compose.ui.graphics.Paint
+import androidx.compose.ui.graphics.nativePaint
 import com.geekify.android.ui.glass.backdrop.RuntimeShader
 import com.geekify.android.ui.glass.backdrop.asAndroidRuntimeShader
 
-@Suppress("DEPRECATION")
 internal fun Paint.blur(radius: Float) {
-    this.asFrameworkPaint().maskFilter =
+    this.nativePaint.maskFilter =
         if (radius > 0f) BlurMaskFilter(radius, BlurMaskFilter.Blur.NORMAL)
         else null
 }
 
-@Suppress("DEPRECATION")
 internal fun Paint.setRuntimeShader(runtimeShader: RuntimeShader?) {
-    this.asFrameworkPaint().shader = runtimeShader?.asAndroidRuntimeShader()
+    this.nativePaint.shader = runtimeShader?.asAndroidRuntimeShader()
 }
