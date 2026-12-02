@@ -55,7 +55,11 @@ val resolvedReleaseKeyPassword = resolveSigningParam("ANDROID_KEY_PASSWORD", "ke
 
 android {
     namespace = "com.geekify.android"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.geekify.android"

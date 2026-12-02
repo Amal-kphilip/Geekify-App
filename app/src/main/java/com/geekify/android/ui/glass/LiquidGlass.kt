@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativePaint
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
@@ -356,8 +357,7 @@ fun Modifier.liquidGlass(
         val shadowPaint = remember(effectiveStyle, density.density) {
             Paint().apply {
                 color = Color.Black.copy(alpha = effectiveStyle.shadowAlpha)
-                @Suppress("DEPRECATION")
-                asFrameworkPaint().maskFilter =
+                nativePaint.maskFilter =
                     BlurMaskFilter(with(density) { effectiveStyle.shadowRadius.toPx() }, BlurMaskFilter.Blur.NORMAL)
             }
         }
