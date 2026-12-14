@@ -34,7 +34,7 @@ room = "2.8.5"
 innertubex = "v0.11.9"
 ktor = "3.6.2"
 okhttp = "5.5.1"
-coil = "3.6.3"
+coil = "3.7.0"
 
 # Kotlinx
 coroutines = "1.11.0"
