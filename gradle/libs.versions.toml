@@ -17,7 +17,7 @@ credentials = "1.5.0"
 googleid = "1.2.1"
 
 # Compose
-composeBom = "2026.11.01"
+composeBom = "2026.12.00"
 wavySlider = "2.2.0"
 haze = "1.7.3"
 
